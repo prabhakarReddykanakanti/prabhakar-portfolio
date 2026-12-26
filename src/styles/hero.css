@@ -119,6 +119,7 @@
 .scroll-link:hover svg { background: var(--color-paper); color: var(--color-ink); }
 
 @media (min-aspect-ratio: 19/10) and (min-width: 1000px) {
+  .title-layer { top: clamp(44px, calc(60svh - 10vw - 195px), max(110px, 14svh)); }
   .hero-title { font-size: min(15.65vw, 32svh); }
   .portrait-layer { left: 56%; }
 }
@@ -203,6 +204,7 @@
   .scroll-link { bottom: 105px; }
 }
 @media (max-height: 680px) and (min-width: 761px) {
+  .title-layer { top: clamp(80px, calc(245px - 10vw), 110px); }
   .hero-title { font-size: min(15.65vw, 195px); }
   .portrait-layer { width: min(68vw, 680px); }
 }
