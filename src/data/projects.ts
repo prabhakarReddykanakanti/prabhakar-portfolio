@@ -1,0 +1,65 @@
+export const projects = [
+  {
+    id: 'campus',
+    name: 'CampusCash',
+    subtitle: 'Peer-to-Peer Cash and UPI Exchange',
+    status: 'Development Complete · Deployment Pending',
+    overview: 'Access to physical cash can be inconvenient even when money is readily available digitally. CampusCash bridges this gap by connecting nearby people with complementary cash and UPI requirements, enabling them to coordinate exchanges at public meeting locations.',
+    stack: ['React Native', 'TypeScript', 'Spring Boot', 'PostgreSQL'],
+    technologies: ['Java 21', 'Spring Boot', 'Spring JDBC', 'REST APIs', 'PostgreSQL', 'Flyway', 'React Native', 'Expo', 'Expo Router', 'TypeScript', 'Firebase Authentication'],
+    highlights: ['Built end to end', 'Exact and partial amount matching', 'Mutual consent for contact sharing', '59 automated tests passed'],
+    steps: ['Request cash', 'Nearby offers', 'Match the amount', 'Reserve the offer', 'Share contact details', 'Confirm the exchange', 'Exchange complete'],
+    architecture: [
+      ['React Native', 'The TypeScript app uses Expo and Expo Router for the exchange workflow. It sends requests to the Spring Boot API and displays nearby offers.'],
+      ['Firebase Authentication', 'Visitors can browse offers without signing in. Firebase Authentication identifies users when they sign in to the mobile app.'],
+      ['Spring Boot', 'The Java 21 REST APIs match amounts, manage reservations and coordinate consent and completion between participants.'],
+      ['PostgreSQL', 'Spring JDBC connects the service to PostgreSQL. Flyway manages versioned migrations for the relational schema.'],
+    ],
+    sections: [
+      ['The Problem', 'Around a university campus or in a local community, a shop may only accept cash. Even with money available digitally, a student may need to find an ATM or ask around for someone with the right amount of cash.'],
+      ['The Solution', 'CampusCash matches someone who needs cash with a nearby person who wants to receive a UPI transfer. The app coordinates the meeting and tracks the exchange. Participants hand over cash and send UPI payments directly to each other.'],
+      ['My Contribution', 'I designed the product and built it end to end. I developed the React Native interface, implemented the backend APIs, designed the relational database and integrated the mobile app with the service. I tested the exchange workflow across both layers.'],
+      ['Architecture', 'Select a component to see how the mobile app, authentication, backend and database work together.'],
+    ],
+    engineering: [
+      ['Matching offers', 'An exact match covers the full request. For ₹500, the app can also combine ₹300 and ₹200 offers from two distinct users. A person with multiple listings can contribute only once to the same request.'],
+      ['Reservations and retries', 'Accepting an offer temporarily reserves the matched amount on the listing. Expired reservations release automatically. If acceptance fails, PostgreSQL rolls back the transaction so the same amount is available for a safe retry.'],
+      ['Consent and handoff', 'Visitors can browse without signing in. Participants select a public meeting location and must both consent before the app shares contact details. Each confirms completion after the exchange.'],
+      ['Recovery and migrations', 'The backend recovers active sessions after a server restart. I used Flyway to track and apply database migrations as the schema evolved.'],
+    ],
+    links: [],
+  },
+  {
+    id: 'document',
+    name: 'Document AI',
+    subtitle: 'AI-Powered PDF Question Answering',
+    status: 'Live demo available',
+    overview: 'An AI-powered document intelligence application that allows users to ask natural-language questions about uploaded PDFs and receive context-aware answers grounded in relevant document passages.',
+    stack: ['React', 'Python', 'FastAPI', 'ChromaDB'],
+    technologies: ['React', 'Python', 'FastAPI', 'FastEmbed', 'ChromaDB', 'OpenRouter', 'REST APIs', 'RAG', 'Vector Embeddings', 'Semantic Search'],
+    highlights: ['Retrieval-Augmented Generation (RAG)', 'Vector embeddings and semantic search', 'Streaming LLM answers'],
+    steps: ['Select a PDF', 'Process the PDF', 'Ask a question', 'Find the passage', 'Stream the answer'],
+    architecture: [
+      ['PDF upload & extraction', 'React uploads the selected PDF to the Python FastAPI service, which extracts the document text.'],
+      ['Text chunking', 'The service splits the extracted text into passages so it can retrieve individual sections of the document.'],
+      ['Embeddings & storage', 'FastEmbed turns each passage into a vector embedding. ChromaDB stores the embeddings alongside the source passages.'],
+      ['Semantic search', 'FastEmbed encodes the question. ChromaDB compares its vector with the stored embeddings and retrieves the most similar passages.'],
+      ['RAG with OpenRouter', 'The service sends the question and retrieved passages to a large language model through OpenRouter. The passages provide context for the generated answer.'],
+      ['Stream to React', 'FastAPI streams the generated text to React, which displays the answer as it arrives.'],
+    ],
+    sections: [
+      ['The Problem', 'A question can use different words from the passage that answers it. A keyword search through a long PDF can miss the relevant page.'],
+      ['The Solution', 'I built a React interface for uploading PDFs and asking questions in plain language. The Python backend uses retrieval-augmented generation (RAG) to find the relevant text before asking a language model to compose an answer.'],
+      ['Architecture', 'The first three steps index the uploaded PDF. The next three run for each question. Select a step to see how the answer reaches the reader.'],
+      ['Retrieval by meaning', 'FastEmbed represents both the question and each document chunk as vectors. A semantic similarity search in ChromaDB ranks passages by how closely they match the question, even when the wording differs.'],
+      ['Generation and streaming', 'I integrated the LLM through OpenRouter and supplied the retrieved passages as context. FastAPI streams the response to React so readers can start reading before generation finishes.'],
+      ['Try the project', 'The illustrative walkthrough uses a sample PDF, highlighted source passages and a scripted answer. Open the live demo to ask your own questions.'],
+    ],
+    links: [
+      { name: 'GitHub', url: 'https://github.com/prabhakarReddykanakanti/Document-AI' },
+      { name: 'Live Demo', url: 'https://document-aii.netlify.app/' },
+    ],
+  },
+] as const
+
+export type Project = (typeof projects)[number]
