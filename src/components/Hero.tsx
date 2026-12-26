@@ -34,20 +34,18 @@ export function Hero({ show }: { show: boolean }) {
     const scrollTrigger = { trigger: element, start: 'top top', end: 'bottom top', scrub: true }
     gsap.timeline({ scrollTrigger, defaults: { ease: 'none' } })
       .to('.title-layer', { yPercent: -76, opacity: 0.35 }, 0)
-      .to('.portrait-layer', { yPercent: 11 }, 0)
+      .to('.portrait-motion', { yPercent: 11 }, 0)
       .to('.hero-copy, .scroll-link', { y: -64, opacity: 0, duration: 0.6 }, 0)
 
     if (!desktop) return
-    const x = gsap.quickTo('.portrait-layer', 'x', { duration: 1.2, ease: 'power3.out' })
-    const y = gsap.quickTo('.portrait-layer', 'y', { duration: 1.2, ease: 'power3.out' })
+    const y = gsap.quickTo('.portrait-motion', 'y', { duration: 1.2, ease: 'power3.out' })
     const type = gsap.quickTo('.hero-title', 'x', { duration: 1.5, ease: 'power3.out' })
     function move(event: PointerEvent) {
       const dx = event.clientX / window.innerWidth - 0.5
-      x(dx * 10)
       y((event.clientY / window.innerHeight - 0.5) * 6)
       type(dx * -20)
     }
-    const reset = () => { x(0); y(0); type(0) }
+    const reset = () => { y(0); type(0) }
     element.addEventListener('pointermove', move)
     element.addEventListener('pointerleave', reset)
     return () => {
@@ -63,8 +61,10 @@ export function Hero({ show }: { show: boolean }) {
         <div className="hero-title"><span>PRABHAKAR</span></div>
       </div>
       <div className="portrait-layer">
-        <img className="portrait" src="/portfolio-assets/hero.png" alt="Portrait of Prabhakar Reddy"
-          width="1254" height="1254" fetchPriority="high" />
+        <div className="portrait-motion">
+          <img className="portrait" src="/portfolio-assets/hero.png" alt="Portrait of Prabhakar Reddy"
+            width="1254" height="1254" fetchPriority="high" />
+        </div>
       </div>
       <div className="hero-shade" />
       <div className="hero-copy">
